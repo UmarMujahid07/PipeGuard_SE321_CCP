@@ -1,0 +1,14 @@
+# Example policy. PipeGuard validates declarations; it never executes commands.
+pipeline "release" {
+    stage "test" {
+        run "python -m pytest"
+    }
+    stage "security" {
+        run "bandit -r src"
+        requires "test"
+    }
+    stage "deploy" {
+        requires "security"
+        target "production"
+    }
+}

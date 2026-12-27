@@ -1,0 +1,10 @@
+pipeline "broken-release" {
+    stage "build" {
+        run "python -m build"
+        requires "test"
+    }
+    stage "test" {
+        run "python -m pytest"
+        requires "build"
+    }
+}
