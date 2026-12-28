@@ -7,3 +7,5 @@ dist/
 build/
 *.egg-info/
 .coverage
+# Presentation files
+*.pptx
