@@ -9,3 +9,4 @@ build/
 .coverage
 # Presentation files
 *.pptx
+*.pdf

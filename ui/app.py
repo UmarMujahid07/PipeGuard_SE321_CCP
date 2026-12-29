@@ -23,42 +23,194 @@ SAMPLES = {
 
 st.set_page_config(
     page_title="PipeGuard Studio | Pipeline Policy Workbench",
-    page_icon="",
+    page_icon="🛡️",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
 st.markdown("""
 <style>
-:root { --ink:#e8f0f7; --muted:#91a4b7; --panel:#101d2b; --panel2:#142638; --line:#263d50; --mint:#6ee7c1; --cyan:#64c8f5; --coral:#ff7f87; }
-html, body, [class*="css"] { font-family:'Manrope',sans-serif; }
-.stApp { background: radial-gradient(ellipse at 82% 0%, #15374a 0%, #0a1421 44%, #08111c 100%); color:var(--ink); }
-.block-container { padding-top:1.7rem; padding-bottom:3rem; max-width:1500px; }
-[data-testid="stSidebar"] { background:linear-gradient(180deg,#101e2c,#0b1521); border-right:1px solid #24394b; }
-[data-testid="stSidebar"] * { color:#dce8f2; }
-h1,h2,h3 { letter-spacing:-.035em; color:#f1f7fb; }
-.hero { padding:1.45rem 1.7rem; border:1px solid #29485b; border-radius:20px; background:linear-gradient(115deg,rgba(20,47,64,.96),rgba(15,29,44,.92)); box-shadow:0 18px 60px rgba(0,0,0,.18); margin-bottom:1.25rem; }
-.eyebrow { color:var(--mint); text-transform:uppercase; letter-spacing:.18em; font-size:.72rem; font-weight:800; }
-.hero-title { font-size:2.25rem; line-height:1.1; font-weight:800; margin:.35rem 0 .5rem; color:#f4fbff; }
-.hero-copy { color:#a9bdcc; font-size:.96rem; max-width:850px; }
-.metric { background:linear-gradient(145deg,#14283a,#102131); border:1px solid #2a4356; border-radius:15px; padding:1rem 1.1rem; min-height:105px; }
-.metric-label { color:#91a8ba; font-size:.72rem; text-transform:uppercase; letter-spacing:.11em; font-weight:800; }
-.metric-value { color:#eff8ff; font-size:1.75rem; font-weight:800; margin-top:.22rem; }
-.metric-note { color:#8ca4b7; font-size:.76rem; margin-top:.12rem; }
-.panel { background:rgba(16,29,43,.88); border:1px solid #263f52; border-radius:16px; padding:1.1rem 1.2rem; }
-.status-valid { border:1px solid rgba(110,231,193,.45); background:rgba(27,101,82,.18); color:#8cf2ce; padding:1rem 1.15rem; border-radius:13px; font-weight:800; }
-.status-invalid { border:1px solid rgba(255,127,135,.5); background:rgba(130,42,55,.18); color:#ff9da3; padding:1rem 1.15rem; border-radius:13px; font-weight:800; }
-.small-muted { color:#91a8ba; font-size:.82rem; }
-div.stButton > button[kind="primary"] { background:linear-gradient(100deg,#39cba5,#4bbfe8); color:#061923; border:0; border-radius:10px; font-weight:800; min-height:2.8rem; }
-div.stButton > button { border-radius:10px; border:1px solid #36546a; }
-.stTextArea textarea { background:#091522!important; color:#d9edf7!important; border:1px solid #345166!important; border-radius:12px!important; font-family:'DM Mono',monospace!important; font-size:.88rem!important; line-height:1.55!important; }
-[data-testid="stDataFrame"] { border:1px solid #2b4355; border-radius:12px; overflow:hidden; }
-.stTabs [data-baseweb="tab-list"] { gap:.45rem; border-bottom:1px solid #294153; }
-.stTabs [data-baseweb="tab"] { background:#102131; border:1px solid #263f52; border-radius:9px 9px 0 0; color:#a9bdcc; padding:.65rem 1rem; }
-.stTabs [aria-selected="true"] { background:#18374a!important; color:#79e7c5!important; }
-code, pre { font-family:'DM Mono',monospace!important; }
-hr { border-color:#294153; }
-footer { visibility:hidden; }
+:root {
+  --canvas: #F8FAFC;
+  --surface: #FFFFFF;
+  --border: #E2E8F0;
+  --navy: #1E3A8A;
+  --navy-hover: #1E40AF;
+  --emerald: #10B981;
+  --ink: #0F172A;
+  --muted: #475569;
+  --soft: #F1F5F9;
+  --danger: #B91C1C;
+}
+
+html, body, [class*="css"] {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+}
+.stApp { background: var(--canvas); color: var(--ink); }
+.block-container { padding-top: 1.25rem; padding-bottom: 3rem; max-width: 1540px; }
+[data-testid="stHeader"] { background: rgba(248,250,252,.96); }
+[data-testid="stSidebar"] {
+  background: #FFFFFF;
+  border-right: 1px solid var(--border);
+}
+[data-testid="stSidebar"] * { color: var(--ink); }
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p,
+[data-testid="stSidebar"] .small-muted { color: var(--muted) !important; }
+
+h1, h2, h3, h4, p, label, li { color: var(--ink); }
+h1, h2, h3, h4 { letter-spacing: -.025em; }
+[data-testid="stCaptionContainer"] p,
+.stCaption, .small-muted { color: var(--muted) !important; }
+
+.hero {
+  padding: 1.35rem 1.6rem;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--navy);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 2px 8px rgba(15,23,42,.045);
+  margin-bottom: 1.25rem;
+}
+.eyebrow {
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: .7rem;
+  font-weight: 800;
+}
+.hero-title {
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+  line-height: 1.15;
+  font-weight: 800;
+  margin: .35rem 0 .5rem;
+  color: var(--ink);
+}
+.hero-copy { color: var(--muted); font-size: .96rem; max-width: 900px; line-height: 1.6; }
+
+.metric {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  min-height: 104px;
+  box-shadow: 0 1px 3px rgba(15,23,42,.035);
+}
+.metric-label {
+  color: var(--muted);
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-weight: 800;
+}
+.metric-value {
+  color: var(--ink);
+  font-size: 1.7rem;
+  font-weight: 800;
+  margin-top: .22rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.metric-note { color: var(--muted); font-size: .76rem; margin-top: .12rem; }
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.1rem 1.2rem;
+  box-shadow: 0 1px 3px rgba(15,23,42,.035);
+}
+.status-valid, .status-invalid {
+  padding: .95rem 1.1rem;
+  border-radius: 10px;
+  font-weight: 800;
+}
+.status-valid { border: 1px solid #6EE7B7; background: #ECFDF5; color: #065F46; }
+.status-invalid { border: 1px solid #FCA5A5; background: #FEF2F2; color: #991B1B; }
+
+.stButton > button, .stDownloadButton > button {
+  min-height: 2.65rem;
+  border-radius: 8px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: var(--ink);
+  font-weight: 650;
+}
+.stButton > button:hover, .stDownloadButton > button:hover {
+  border-color: var(--navy);
+  color: var(--navy);
+  background: #EFF6FF;
+}
+div.stButton > button[kind="primary"],
+div.stDownloadButton > button[kind="primary"] {
+  background: var(--navy);
+  color: #FFFFFF;
+  border: 1px solid var(--navy);
+}
+div.stButton > button[kind="primary"]:hover,
+div.stDownloadButton > button[kind="primary"]:hover {
+  background: var(--navy-hover);
+  border-color: var(--navy-hover);
+  color: #FFFFFF;
+}
+
+.stTextArea textarea, .stTextInput input, .stSelectbox div[data-baseweb="select"] {
+  background: #FFFFFF !important;
+  color: var(--ink) !important;
+  border-color: #CBD5E1 !important;
+  border-radius: 8px !important;
+}
+.stTextArea textarea {
+  font-family: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace !important;
+  font-size: .86rem !important;
+  line-height: 1.6 !important;
+  tab-size: 4;
+}
+.stTextArea textarea:focus, .stTextInput input:focus {
+  border-color: var(--navy) !important;
+  box-shadow: 0 0 0 1px var(--navy) !important;
+}
+[data-testid="stDataFrame"], [data-testid="stTable"] {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: auto;
+  max-width: 100%;
+}
+[data-testid="stDataFrame"] *, [data-testid="stTable"] * {
+  font-variant-numeric: tabular-nums;
+}
+.stTabs [data-baseweb="tab-list"] {
+  gap: .35rem;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+}
+.stTabs [data-baseweb="tab"] {
+  background: #F1F5F9;
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  color: var(--muted);
+  padding: .65rem 1rem;
+}
+.stTabs [aria-selected="true"] {
+  background: #FFFFFF !important;
+  color: var(--navy) !important;
+  border-top: 2px solid var(--navy) !important;
+  font-weight: 750;
+}
+[data-testid="stAlert"] { border-radius: 9px; }
+[data-testid="stMetricValue"] { color: var(--ink); font-variant-numeric: tabular-nums; }
+code, pre, [data-testid="stCode"] {
+  font-family: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace !important;
+}
+[data-testid="stJson"] { max-width: 100%; overflow-x: auto; }
+hr { border-color: var(--border); }
+footer { visibility: hidden; }
+
+@media (max-width: 900px) {
+  .block-container { padding-left: 1rem; padding-right: 1rem; }
+  .hero { padding: 1.1rem; }
+  .stTabs [data-baseweb="tab"] { padding: .55rem .65rem; }
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -77,8 +229,8 @@ def ast_payload(pipeline: Pipeline) -> dict:
 def graphviz_source(pipeline: Pipeline) -> str:
     lines = ["digraph PipeGuard {", 'rankdir="LR";',
              'graph [bgcolor="transparent", pad="0.25", nodesep="0.55", ranksep="0.75"];',
-             'node [shape="box", style="rounded,filled", fillcolor="#173247", color="#4b8296", fontcolor="#e8f5fb", fontname="Arial", margin="0.18,0.12"];',
-             'edge [color="#65d9bd", penwidth="1.8", arrowsize="0.8"];']
+             'node [shape="box", style="rounded,filled", fillcolor="#EFF6FF", color="#1E3A8A", fontcolor="#0F172A", fontname="Arial", margin="0.18,0.12"];',
+             'edge [color="#10B981", penwidth="1.8", arrowsize="0.8"];']
     for stage in pipeline.stages:
         label = stage.name + (f"\\n→ {stage.target}" if stage.target else "")
         lines.append(f'{json.dumps(stage.name)} [label={json.dumps(label)}];')
@@ -108,8 +260,8 @@ if "parse_error" not in st.session_state:
     st.session_state.parse_error = None
 
 with st.sidebar:
-    st.markdown("<div class='eyebrow'>SE321 · AREA 1</div>", unsafe_allow_html=True)
-    st.markdown("## 🛡️ PipeGuard Studio")
+    st.markdown("<div class='eyebrow'></div>", unsafe_allow_html=True)
+    st.markdown("## PipeGuard Studio")
     st.caption("Grammar-driven pipeline policy workbench")
     st.divider()
     st.markdown("**QUICK LOAD**")
@@ -141,7 +293,7 @@ with st.sidebar:
 st.markdown("""
 <div class="hero">
   <div class="eyebrow">PIPELINE POLICY INTELLIGENCE</div>
-  <div class="hero-title">Design with confidence.<br/><span style="color:#6ee7c1">Validate before release.</span></div>
+  <div class="hero-title">Design with confidence.<br/><span style="color:#1E3A8A">Validate before release.</span></div>
   <div class="hero-copy">A visual workbench for the PipeGuard domain language. Write or load a pipeline, inspect its structure, detect dependency risks, and export a validation report — all locally, without executing commands.</div>
 </div>
 """, unsafe_allow_html=True)
@@ -180,7 +332,7 @@ with editor_tab:
             st.markdown("<div class='panel' style='padding:2rem 1.4rem;text-align:center'><div style='font-size:2.2rem'>⌁</div><h3 style='margin:.5rem 0'>Ready for analysis</h3><p class='small-muted'>Your source is waiting. Select <b>Analyze pipeline</b> to parse the grammar, generate the AST and run semantic policy checks.</p></div>", unsafe_allow_html=True)
             st.markdown("#### Checks performed")
             for item in ["Grammar and syntax validation", "Unique stage identifiers", "Dependency reference integrity", "Cycle detection (DAG rule)", "Stage operation and deployment rules"]:
-                st.markdown(f"<div style='padding:.38rem 0;color:#b7c8d5'>◦ &nbsp;{item}</div>", unsafe_allow_html=True)
+                st.markdown(f"<div style='padding:.38rem 0;color:#475569'>◦ &nbsp;{item}</div>", unsafe_allow_html=True)
         elif parse_error:
             st.markdown(f"<div class='status-invalid'>✕ &nbsp; INPUT / SYNTAX ERROR</div>", unsafe_allow_html=True)
             st.error(parse_error)
@@ -257,7 +409,7 @@ with about_tab:
     cols = st.columns(3)
     for col, title, body in zip(cols, ["Local-first", "Safe by design", "Modular core"], ["No API keys, cloud services or paid inference.", "Command strings are stored as declarations and are never executed.", "The UI calls the existing service layer; parser and validator stay independent."]):
         with col:
-            st.markdown(f"<div class='panel' style='height:150px'><div style='color:#6ee7c1;font-weight:800'>{title}</div><p class='small-muted'>{body}</p></div>", unsafe_allow_html=True)
+            st.markdown(f"<div class='panel' style='height:150px'><div style='color:#1E3A8A;font-weight:800'>{title}</div><p class='small-muted'>{body}</p></div>", unsafe_allow_html=True)
     st.markdown("#### Project links")
     st.markdown("[GitHub repository](https://github.com/UmarMujahid07/PipeGuard_SE321_CCP) · SE321 CCP · Area 1")
 
