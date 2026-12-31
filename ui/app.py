@@ -242,6 +242,11 @@ a[class*="_viewerBadge"] {
     opacity: 1 !important;
 }
 
+
+/* Hide Streamlit Cloud viewer badge */
+a[class*="_viewerBadge"] {
+    display: none !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
