@@ -342,7 +342,20 @@ with editor_tab:
     left, right = st.columns([1.12, .88], gap="large")
     with left:
         st.markdown("### Policy source")
-        st.caption("Edit the DSL below, then run the parser and semantic validator.")
+        st.markdown(
+            """
+            <p style="
+                color: #334155 !important;
+                opacity: 1 !important;
+                font-size: 14px;
+                font-weight: 400;
+                margin: 0 0 1rem 0;
+            ">
+                Edit the DSL below, then run the parser and semantic validator.
+            </p>
+            """,
+            unsafe_allow_html=True
+        )
         source = st.text_area("Pipeline DSL", key="source_code", height=440, label_visibility="collapsed", placeholder='pipeline "my-pipeline" {\n    stage "test" {\n        run "python -m pytest"\n    }\n}')
         controls = st.columns([1.35, 1, 1])
         with controls[0]:
