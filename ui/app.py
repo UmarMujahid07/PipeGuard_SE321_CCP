@@ -286,7 +286,13 @@ if "parse_error" not in st.session_state:
 with st.sidebar:
     st.markdown("<div class='eyebrow'></div>", unsafe_allow_html=True)
     st.markdown("## PipeGuard Studio")
-    st.caption("Grammar-driven pipeline policy workbench")
+    st.markdown(
+        "<p style='color: #334155 !important; opacity: 1; "
+        "font-size: 14px; margin-top: 0;'>"
+        "Grammar-driven pipeline policy workbench"
+        "</p>",
+        unsafe_allow_html=True
+    )
     st.divider()
     st.markdown("**QUICK LOAD**")
     sample_choice = st.selectbox("Choose a demonstration", list(SAMPLES), label_visibility="collapsed")
