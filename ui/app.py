@@ -219,6 +219,22 @@ footer { visibility: hidden; }
     color: #475569 !important;
     opacity: 1 !important;
 }
+
+/* Fix sidebar caption contrast */
+section[data-testid="stSidebar"] p {
+    color: #334155 !important;
+    opacity: 1 !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+    color: #334155 !important;
+    opacity: 1 !important;
+}
+
+/* Hide inaccessible Streamlit Cloud viewer badge */
+a[class*="_viewerBadge"] {
+    display: none !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
