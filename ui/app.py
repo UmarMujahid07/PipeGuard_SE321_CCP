@@ -235,6 +235,13 @@ section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
 a[class*="_viewerBadge"] {
     display: none !important;
 }
+
+/* Fix Workbench description contrast */
+[data-testid="stMarkdownContainer"] p {
+    color: #334155 !important;
+    opacity: 1 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
