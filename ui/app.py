@@ -211,6 +211,14 @@ footer { visibility: hidden; }
   .hero { padding: 1.1rem; }
   .stTabs [data-baseweb="tab"] { padding: .55rem .65rem; }
 }
+
+/* Accessibility: WCAG AA text contrast */
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p,
+[data-testid="stCaptionContainer"] p,
+.stCaption {
+    color: #475569 !important;
+    opacity: 1 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
